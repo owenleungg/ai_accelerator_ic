@@ -1,0 +1,8 @@
+=== Command: iverilog -g2012 test_signed_arithmetic.sv && ./a.out (2026-02-23T21:07:58.700Z) ===
+Exit Code: 2
+Output:
+test_signed_arithmetic.sv:50: syntax error
+test_signed_arithmetic.sv:50: error: Malformed statement
+
+=== End Output ===
+

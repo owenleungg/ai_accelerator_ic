@@ -1,0 +1,105 @@
+=== Command: iverilog -g2012 -s tb_ai_accelerator_full -o ai_inference pe_simple.sv pe_array_4way_simple.sv weight_rom.sv pixel_memory.sv inference_controller_simple.sv ai_accelerator_top.sv tb_ai_accelerator_full.sv && ./ai_inference (2026-02-23T20:50:42.505Z) ===
+Exit Code: 0
+Output:
+pe_simple.sv:31: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+pe_simple.sv:31: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+pe_simple.sv:31: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+pe_simple.sv:31: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+inference_controller_simple.sv:187: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+ai_accelerator_top.sv:85: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+============================================
+4-Way MNIST AI Accelerator
+Full 2-Layer Inference Test
+============================================
+Test image: 28x28 MNIST digit
+Layer 1: 784 → 64 neurons
+Layer 2: 64 → 10 neurons
+============================================
+
+[0] Applying 5-cycle reset...
+VCD info: dumpfile inference.vcd opened for output.
+VCD warning: skipping signal tb_ai_accelerator_full.clock, it was previously included.
+VCD warning: skipping signal tb_ai_accelerator_full.reset, it was previously included.
+VCD warning: skipping signal tb_ai_accelerator_full.start, it was previously included.
+VCD warning: skipping signal tb_ai_accelerator_full.busy, it was previously included.
+VCD warning: skipping signal tb_ai_accelerator_full.done, it was previously included.
+VCD warning: skipping signal tb_ai_accelerator_full.result, it was previously included.
+VCD warning: skipping signal tb_ai_accelerator_full.result_valid, it was previously included.
+VCD warning: skipping signal tb_ai_accelerator_full.dut.controller_inst.state, it was previously included.
+VCD warning: skipping signal tb_ai_accelerator_full.dut.controller_inst.layer1_done, it was previously included.
+VCD warning: skipping signal tb_ai_accelerator_full.dut.layer1_complete, it was previously included.
+[0] VCD dump enabled: inference.vcd
+       View with: gtkwave inference.vcd
+
+[55000] Reset complete. System ready.
+[55000] Starting inference...
+
+[65000] Inference started (busy asserted)
+         Cycle: 3
+         Expected duration: ~14,000-15,000 cycles
+         Estimated time: ~140-150 µs @ 100 MHz
+
+[75000] → State: BUSY (inference running)
+[10045000] Progress: Cycle 1000 (6.7%)
+[20045000] Progress: Cycle 2000 (13.3%)
+[30045000] Progress: Cycle 3000 (20.0%)
+[40045000] Progress: Cycle 4000 (26.7%)
+[50045000] Progress: Cycle 5000 (33.3%)
+[60045000] Progress: Cycle 6000 (40.0%)
+[70045000] Progress: Cycle 7000 (46.7%)
+[80045000] Progress: Cycle 8000 (53.3%)
+[90045000] Progress: Cycle 9000 (60.0%)
+[100045000] Progress: Cycle 10000 (66.7%)
+[110045000] Progress: Cycle 11000 (73.3%)
+[120045000] Progress: Cycle 12000 (80.0%)
+
+[126795000] ★★★ LAYER 1 → LAYER 2 TRANSITION ★★★
+         64 Layer 1 activations computed
+         Beginning Layer 2 (64→10)...
+
+[130045000] Progress: Cycle 13000 (86.7%)
+[130065000] Layer 1 likely complete, transitioning to Layer 2...
+         Cycle: 13002
+[140045000] Progress: Cycle 14000 (93.3%)
+[150045000] Progress: Cycle 15000 (100.0%)
+[160045000] Progress: Cycle 16000 (106.7%)
+[170045000] Progress: Cycle 17000 (113.3%)
+[180045000] Progress: Cycle 18000 (120.0%)
+[190045000] Progress: Cycle 19000 (126.7%)
+[200045000] Progress: Cycle 20000 (133.3%)
+[210045000] Progress: Cycle 21000 (140.0%)
+[220045000] Progress: Cycle 22000 (146.7%)
+[230045000] Progress: Cycle 23000 (153.3%)
+[240045000] Progress: Cycle 24000 (160.0%)
+[250045000] Progress: Cycle 25000 (166.7%)
+
+[253515000] ============================================
+[253515000] INFERENCE COMPLETE!
+[253515000] ============================================
+
+Performance Metrics:
+  Total cycles:        25347
+  Total time:          253.47 µs @ 100 MHz
+  Layer 1 cycles:      ~13001
+  Layer 2 cycles:      ~12346
+
+============================================
+MNIST Classification Result:
+============================================
+  Predicted Digit:     0
+  Result Valid:        1
+  Raw Result Value:    0x00 (0 decimal)
+============================================
+
+✓ Result in valid range [0-9]
+✓ Result valid signal asserted
+
+[253515000] Inference test completed successfully!
+View waveforms with: gtkwave inference.vcd
+
+[253525000] → State: IDLE (inference complete)
+[253525000] → Signal: DONE asserted
+tb_ai_accelerator_full.sv:174: $finish called at 253615000 (1ps)
+
+=== End Output ===
+

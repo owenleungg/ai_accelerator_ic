@@ -1,0 +1,28 @@
+=== Command: iverilog -g2012 test_signed_arithmetic.sv && ./a.out (2026-02-23T21:09:06.997Z) ===
+Exit Code: 0
+Output:
+Testing Signed Arithmetic
+========================
+Test 1: 0.5 × 0.5
+  weight=64, pixel=64
+  product=4096 (0x1000)
+  shifted=32 (0x0020)
+  result=32 (0x20)
+  Expected: 32 (0x20)
+
+Test 2: -0.5 × 0.5
+  weight=-64, pixel=64
+  product=-4096 (0xf000)
+  shifted=-32 (0xffe0)
+  result=-32 (0xe0)
+  Expected: -32 (0xE0)
+
+Test 3: Hex interpretation
+  0x40 → 64 (expected +64)
+  0xC0 → -64 (expected -64)
+  0x7F → 127 (expected +127)
+  0x80 → -128 (expected -128)
+test_signed_arithmetic.sv:62: $finish called at 0 (1ps)
+
+=== End Output ===
+

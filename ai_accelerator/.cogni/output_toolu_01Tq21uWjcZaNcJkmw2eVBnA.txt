@@ -1,0 +1,15 @@
+=== Command: iverilog -g2012 -s tb_ai_accelerator_full -o ai_inference \
+  pe_simple.sv \
+  pe_array_4way_simple.sv \
+  weight_rom.sv \
+  pixel_memory.sv \
+  inference_controller_simple.sv \
+  ai_accelerator_top.sv \
+  tb_ai_accelerator_full.sv 2>&1 | head -20 (2026-02-23T21:14:07.227Z) ===
+Exit Code: 0
+Output:
+inference_controller_simple.sv:164: syntax error
+inference_controller_simple.sv:164: error: Malformed statement
+
+=== End Output ===
+

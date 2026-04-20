@@ -1,0 +1,8 @@
+=== Command: ./ai_inference (2026-02-23T20:50:21.057Z) ===
+Exit Code: 1
+Output:
+tb_ai_accelerator_full.sv:261: Error: System task/function $past() is not defined by any module.
+./ai_inference: Program not runnable, 1 errors.
+
+=== End Output ===
+

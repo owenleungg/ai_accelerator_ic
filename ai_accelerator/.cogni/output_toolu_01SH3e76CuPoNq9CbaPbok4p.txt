@@ -1,0 +1,7 @@
+=== Command: cat simulation_results/sim_2026-02-22T21-14-45-903Z/simulation.log (2026-02-22T21:14:53.460Z) ===
+Exit Code: 1
+Output:
+cat: simulation_results/sim_2026-02-22T21-14-45-903Z/simulation.log: No such file or directory
+
+=== End Output ===
+

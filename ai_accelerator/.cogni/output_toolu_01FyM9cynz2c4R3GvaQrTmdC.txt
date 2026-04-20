@@ -1,0 +1,19 @@
+=== Command: iverilog -g2012 -s tb_ai_accelerator_full -o ai_inference \
+  pe_simple.sv \
+  pe_array_4way_simple.sv \
+  weight_rom.sv \
+  pixel_memory.sv \
+  inference_controller_simple.sv \
+  ai_accelerator_top.sv \
+  tb_ai_accelerator_full.sv (2026-02-23T20:50:08.606Z) ===
+Exit Code: 0
+Output:
+pe_simple.sv:31: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+pe_simple.sv:31: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+pe_simple.sv:31: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+pe_simple.sv:31: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+inference_controller_simple.sv:187: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+ai_accelerator_top.sv:85: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+
+=== End Output ===
+

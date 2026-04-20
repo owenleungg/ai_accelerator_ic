@@ -1,0 +1,14 @@
+# Virtual Environments
+**/.venv/
+**/__pycache__/
+
+# ASIC/FPGA simulation junk
+*.vcd
+*.out
+ai_accelerator/simulation_results/
+
+# Datasets
+mnist_mlp/data/
+
+# OS files
+.DS_Store

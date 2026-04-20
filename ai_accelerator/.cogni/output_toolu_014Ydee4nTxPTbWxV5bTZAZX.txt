@@ -1,0 +1,79 @@
+=== Command: iverilog -g2012 -s tb_ai_accelerator_full -o ai_inference \
+  pe_simple.sv \
+  pe_array_4way_simple.sv \
+  weight_rom.sv \
+  pixel_memory.sv \
+  inference_controller_simple.sv \
+  ai_accelerator_top.sv \
+  tb_ai_accelerator_full.sv && ./ai_inference 2>&1 | grep -A 40 "LAYER 2" (2026-02-23T21:16:15.267Z) ===
+Exit Code: 0
+Output:
+pe_simple.sv:31: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+pe_simple.sv:31: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+pe_simple.sv:31: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+pe_simple.sv:31: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+inference_controller_simple.sv:211: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+inference_controller_simple.sv:252: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+ai_accelerator_top.sv:85: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+inference_controller_simple.sv:204: warning: System task ($display) cannot be synthesized in an always_ff process.
+[126795000] ★★★ LAYER 1 → LAYER 2 TRANSITION ★★★
+         64 Layer 1 activations computed
+         Beginning Layer 2 (64→10)...
+
+[130045000] Progress: Cycle 13000 (86.7%)
+[130065000] Layer 1 likely complete, transitioning to Layer 2...
+         Cycle: 13002
+[0] Layer 2 Output[0] = 0 (0x00)
+[0] Layer 2 Output[1] = -1 (0x01)
+[0] Layer 2 Output[2] = -1 (0x01)
+[0] Layer 2 Output[3] = -1 (0x01)
+[140045000] Progress: Cycle 14000 (93.3%)
+[0] Layer 2 Output[4] = 0 (0x00)
+[0] Layer 2 Output[5] = 0 (0x00)
+[0] Layer 2 Output[6] = 0 (0x00)
+[0] Layer 2 Output[7] = -1 (0x01)
+[150045000] Progress: Cycle 15000 (100.0%)
+[0] Layer 2 Output[8] = 0 (0x00)
+[0] Layer 2 Output[9] = 0 (0x00)
+
+[150555000] ============================================
+[150555000] INFERENCE COMPLETE!
+[150555000] ============================================
+
+Performance Metrics:
+  Total cycles:        15051
+  Total time:          150.51 µs @ 100 MHz
+  Layer 1 cycles:      ~13001
+  Layer 2 cycles:      ~2050
+
+============================================
+MNIST Classification Result:
+============================================
+  Predicted Digit:     1
+  Result Valid:        1
+  Raw Result Value:    0x01 (1 decimal)
+============================================
+
+✓ Result in valid range [0-9]
+✓ Result valid signal asserted
+
+--
+========== LAYER 2 OUTPUTS (All 10 digits) ==========
+  Digit 0:    0 (0x00)
+  Digit 1:    1 (0x01) ← MAX (PREDICTION)
+  Digit 2:    1 (0x01)
+  Digit 3:    1 (0x01)
+  Digit 4:    0 (0x00)
+  Digit 5:    0 (0x00)
+  Digit 6:    0 (0x00)
+  Digit 7:    1 (0x01)
+  Digit 8:    0 (0x00)
+  Digit 9:    0 (0x00)
+=====================================================
+
+Argmax result: Predicted digit = 1
+
+tb_ai_accelerator_full.sv:174: $finish called at 150655000 (1ps)
+
+=== End Output ===
+

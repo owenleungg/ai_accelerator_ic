@@ -1,0 +1,38 @@
+# ============================================================================
+# DEPS Configuration for AI Inference Accelerator
+# IEEE IC Hackathon 2026
+# ============================================================================
+
+# MAC Unit Test
+mac_test:
+  deps:
+    - mac_unit_8bit.sv
+    - tb_mac_unit_8bit.sv
+  top: tb_mac_unit_8bit
+
+# Processing Element Test
+pe_test:
+  deps:
+    - mac_unit_8bit.sv
+    - processing_element.sv
+    - tb_processing_element.sv
+  top: tb_processing_element
+
+# 8-Way PE Array Test
+array_test:
+  deps:
+    - mac_unit_8bit.sv
+    - processing_element.sv
+    - pe_array_8way.sv
+    - tb_pe_array_8way.sv
+  top: tb_pe_array_8way
+
+# Complete Inference System Test (FSM + Array)
+system_test:
+  deps:
+    - mac_unit_8bit.sv
+    - processing_element.sv
+    - pe_array_8way.sv
+    - inference_controller.sv
+    - tb_inference_controller.sv
+  top: tb_inference_controller

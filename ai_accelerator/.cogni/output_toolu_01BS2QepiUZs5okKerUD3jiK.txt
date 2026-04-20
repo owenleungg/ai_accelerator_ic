@@ -1,0 +1,6 @@
+=== Command: cat simulation_results/sim_2026-02-22T21-31-15-943Z/eda_results.json | grep -o "TEST START.*TEST PASSED" (2026-02-22T21:31:26.387Z) ===
+Exit Code: 1
+Output:
+
+=== End Output ===
+

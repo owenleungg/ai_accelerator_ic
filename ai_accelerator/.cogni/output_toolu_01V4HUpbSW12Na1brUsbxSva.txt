@@ -1,0 +1,7 @@
+=== Command: cat simulation_results/sim_2026-02-22T21-19-19-537Z/eda_results.json | grep -o "TEST START.*TEST PASSED" | head -100 (2026-02-22T21:19:26.379Z) ===
+Exit Code: 0
+Output:
+TEST START\n========================================\nMAC Unit Verification\n========================================\n\n[TEST 1] Basic MAC Operation\n  PASS: 10 × 5 = 50 (expected 50)\n  PASS: Accumulation = 100 (expected 100)\n\n[TEST 2] Negative MAC Operation\n  PASS: -20 × 10 = -200 (expected -200)\n\n[TEST 3] POSITIVE SATURATION - Overflow Protection\n  Accumulator before overflow: 8388607\n  PASS: Positive saturation active - clamped to 8388607 (max = 8,388,607)\n  PASS: Saturation persists - stays at 8388607 (no wrap-around)\n\n[TEST 4] NEGATIVE SATURATION - Underflow Protection\n  Accumulator before underflow: -8388608\n  PASS: Negative saturation active - clamped to -8388608 (min = -8,388,608)\n  PASS: Saturation persists - stays at -8388608 (no wrap-around)\n\n[TEST 5] Clear Accumulator Functionality\n  PASS: Accumulator cleared to 0\n\n[TEST 6] Enable Signal Control\n  PASS: Enable=0 holds accumulator at 0\n  PASS: Enable=1 allows MAC operation (50 × 50 = 2500)\n\n[TEST 7] Typical Neural Network Inference Pattern\n  PASS: 8-input neuron computation = 2760 (expected 2760)\n\n========================================\nTest Summary\n========================================\nTotal Tests: 7\nErrors: 0\n\n✓ All saturation tests passed!\n✓ MAC unit verified and ready for PE integration\n\nTEST PASSED
+
+=== End Output ===
+

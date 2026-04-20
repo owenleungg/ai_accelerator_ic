@@ -1,0 +1,55 @@
+# Yosys Synthesis Script for 8-Way PE Array
+# AI Inference Accelerator - IEEE IC Hackathon 2026
+# Target: Skywater 130nm PDK
+
+# Read SystemVerilog source files
+read_verilog -sv mac_unit_8bit.sv
+read_verilog -sv processing_element.sv
+read_verilog -sv pe_array_8way.sv
+
+# Set top module
+hierarchy -top pe_array_8way
+
+# High-level synthesis and optimization
+proc
+opt
+fsm
+opt
+memory
+opt
+
+# Technology mapping for Skywater 130nm
+# Note: For accurate results, use actual SKY130 liberty files
+# This uses generic library for estimation
+
+# Map to technology library (generic for now)
+techmap
+opt
+
+# Extract and optimize arithmetic
+alumacc
+share
+opt
+
+# Final cleanup
+clean
+
+# Print statistics
+stat
+
+# Generate reports
+tee -o synthesis_stats.txt stat
+tee -o synthesis_hierarchy.txt hierarchy -check
+
+# Check timing (requires liberty file)
+# sta
+
+# Write synthesized netlist
+write_verilog -noattr -noexpr synthesis_output/pe_array_8way_synth.v
+
+# Write JSON for visualization
+write_json synthesis_output/pe_array_8way.json
+
+# Print summary
+echo "Synthesis complete. Results in synthesis_output/"
+echo "Gate count estimate in synthesis_stats.txt"

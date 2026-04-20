@@ -1,0 +1,12 @@
+=== Command: ls -la /Users/owenleung/Downloads/ASIC/*.sv | grep -E "(pe_simple|pe_array_4way|weight_rom|pixel_memory|inference_controller_simple|ai_accelerator_top)" (2026-02-23T20:40:04.247Z) ===
+Exit Code: 0
+Output:
+-rw-r--r--@ 1 owenleung  staff   6161 Feb 23 15:32 /Users/owenleung/Downloads/ASIC/ai_accelerator_top.sv
+-rw-r--r--@ 1 owenleung  staff   7255 Feb 23 15:30 /Users/owenleung/Downloads/ASIC/inference_controller_simple.sv
+-rw-r--r--@ 1 owenleung  staff   1703 Feb 23 15:28 /Users/owenleung/Downloads/ASIC/pe_array_4way_simple.sv
+-rw-r--r--@ 1 owenleung  staff   2121 Feb 23 15:28 /Users/owenleung/Downloads/ASIC/pe_simple.sv
+-rw-r--r--@ 1 owenleung  staff    873 Feb 23 15:29 /Users/owenleung/Downloads/ASIC/pixel_memory.sv
+-rw-r--r--@ 1 owenleung  staff   1581 Feb 23 15:29 /Users/owenleung/Downloads/ASIC/weight_rom.sv
+
+=== End Output ===
+
